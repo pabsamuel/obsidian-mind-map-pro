@@ -1,0 +1,2 @@
+# Keep test fixtures byte for byte (one of them is deliberately CRLF).
+test/fixtures/** -text

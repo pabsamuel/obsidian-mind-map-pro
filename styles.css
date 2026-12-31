@@ -1,0 +1,237 @@
+/* Mind Map Pro — every rule is scoped to .mind-map-pro (the view and code block containers). Colours come
+   from Obsidian theme variables, so light/dark themes and custom themes apply automatically. */
+
+.mind-map-pro {
+  --mmp-c0: var(--color-blue);
+  --mmp-c1: var(--color-orange);
+  --mmp-c2: var(--color-green);
+  --mmp-c3: var(--color-purple);
+  --mmp-c4: var(--color-red);
+  --mmp-c5: var(--color-cyan);
+  --mmp-c6: var(--color-yellow);
+  --mmp-c7: var(--color-pink);
+}
+
+.mind-map-pro.mmp-view {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+}
+
+.mind-map-pro .mmp-title {
+  padding: var(--size-4-1) var(--size-4-3);
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+  font-weight: var(--font-semibold);
+}
+
+.mind-map-pro .mmp-status {
+  padding: var(--size-4-1) var(--size-4-3);
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+}
+
+.mind-map-pro .mmp-status.is-empty,
+.mind-map-pro .mmp-title:empty {
+  display: none;
+}
+
+.mind-map-pro .mmp-map {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  outline: none;
+}
+
+.mind-map-pro .mmp-map:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--background-modifier-border-focus);
+}
+
+.mind-map-pro .mmp-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+}
+
+.mind-map-pro .mmp-svg:active {
+  cursor: grabbing;
+}
+
+.mind-map-pro .mmp-c0 { --mmp-color: var(--mmp-c0); }
+.mind-map-pro .mmp-c1 { --mmp-color: var(--mmp-c1); }
+.mind-map-pro .mmp-c2 { --mmp-color: var(--mmp-c2); }
+.mind-map-pro .mmp-c3 { --mmp-color: var(--mmp-c3); }
+.mind-map-pro .mmp-c4 { --mmp-color: var(--mmp-c4); }
+.mind-map-pro .mmp-c5 { --mmp-color: var(--mmp-c5); }
+.mind-map-pro .mmp-c6 { --mmp-color: var(--mmp-c6); }
+.mind-map-pro .mmp-c7 { --mmp-color: var(--mmp-c7); }
+.mind-map-pro .mmp-mono { --mmp-color: var(--text-faint); }
+.mind-map-pro .mmp-root { --mmp-color: var(--interactive-accent); }
+
+.mind-map-pro .mmp-edge {
+  fill: none;
+  stroke: var(--mmp-color, var(--text-faint));
+  stroke-width: 2;
+  opacity: 0.85;
+}
+
+.mind-map-pro .mmp-node {
+  cursor: pointer;
+}
+
+.mind-map-pro .mmp-box {
+  fill: var(--background-primary);
+  stroke: var(--mmp-color, var(--text-faint));
+  stroke-width: 1.5;
+}
+
+.mind-map-pro .mmp-label {
+  fill: var(--text-normal);
+  font-size: 14px;
+  white-space: pre;
+}
+
+.mind-map-pro .mmp-root .mmp-box {
+  fill: var(--interactive-accent);
+}
+
+.mind-map-pro .mmp-root .mmp-label {
+  fill: var(--text-on-accent);
+  font-weight: var(--font-semibold);
+}
+
+.mind-map-pro .mmp-node.is-cursor .mmp-box {
+  fill: var(--background-modifier-hover);
+}
+
+.mind-map-pro .mmp-node.is-selected .mmp-box {
+  stroke: var(--text-accent);
+  stroke-width: 3;
+}
+
+.mind-map-pro .mmp-toggle {
+  fill: var(--background-primary);
+  stroke: var(--mmp-color, var(--text-faint));
+  stroke-width: 1.5;
+}
+
+.mind-map-pro .mmp-node.is-collapsed .mmp-toggle {
+  fill: var(--mmp-color, var(--text-faint));
+}
+
+.is-mobile .mind-map-pro .mmp-toggle {
+  r: 8px;
+}
+
+.mind-map-pro .mmp-b { font-weight: 700; }
+.mind-map-pro .mmp-i { font-style: italic; }
+.mind-map-pro .mmp-s { text-decoration: line-through; }
+.mind-map-pro .mmp-m { fill: var(--color-orange); font-weight: var(--font-semibold); }
+.mind-map-pro .mmp-code { font-family: var(--font-monospace); }
+.mind-map-pro .mmp-tag,
+.mind-map-pro .mmp-link { fill: var(--text-accent); }
+.mind-map-pro .mmp-link { text-decoration: underline; }
+
+.mind-map-pro .mmp-node.is-done .mmp-label {
+  fill: var(--text-muted);
+  text-decoration: line-through;
+}
+
+.mind-map-pro .mmp-ghost {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.mind-map-pro .mmp-node.is-dragging {
+  opacity: 0.35;
+}
+
+.mind-map-pro .mmp-node.is-drop-inside .mmp-box {
+  fill: var(--background-modifier-hover);
+  stroke: var(--interactive-accent);
+  stroke-width: 3;
+}
+
+.mind-map-pro .mmp-node.is-drop-before .mmp-box {
+  filter: drop-shadow(0 -4px 0 var(--interactive-accent));
+}
+
+.mind-map-pro .mmp-node.is-drop-after .mmp-box {
+  filter: drop-shadow(0 4px 0 var(--interactive-accent));
+}
+
+.mind-map-pro .mmp-dir-tb .mmp-node.is-drop-before .mmp-box {
+  filter: drop-shadow(-4px 0 0 var(--interactive-accent));
+}
+
+.mind-map-pro .mmp-dir-tb .mmp-node.is-drop-after .mmp-box {
+  filter: drop-shadow(4px 0 0 var(--interactive-accent));
+}
+
+.mind-map-pro .mmp-node.is-drop-invalid .mmp-box {
+  stroke: var(--text-error);
+  stroke-dasharray: 4 3;
+}
+
+.mind-map-pro .mmp-inline-edit {
+  position: absolute;
+  z-index: 2;
+  left: var(--mmp-edit-left);
+  top: var(--mmp-edit-top);
+  width: var(--mmp-edit-width);
+  height: var(--mmp-edit-height);
+}
+
+.mind-map-pro .mmp-probe {
+  position: absolute;
+  visibility: hidden;
+  color: var(--mmp-probe);
+}
+
+.mind-map-pro.mmp-block {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 360px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+  overflow: hidden;
+}
+
+/* In a note the page keeps scrolling: vertical swipes scroll it; the map pans sideways and pinch-zooms. */
+.mind-map-pro.mmp-block .mmp-map {
+  touch-action: pan-y;
+}
+
+.mind-map-pro .mmp-block-toolbar {
+  position: absolute;
+  top: var(--size-4-1);
+  right: var(--size-4-1);
+  display: flex;
+  gap: var(--size-4-1);
+}
+
+.mind-map-pro.mmp-block-locked {
+  padding: var(--size-4-2);
+  border: 1px dashed var(--background-modifier-border);
+  border-radius: var(--radius-m);
+}
+
+.mind-map-pro .mmp-block-notice {
+  margin-bottom: var(--size-4-2);
+  color: var(--text-muted);
+}
+
+/* License key field in the settings tab (outside the map container, so it has its own prefixed class). */
+.mind-map-pro-license {
+  width: 100%;
+  min-height: 4.5em;
+  font-family: var(--font-monospace);
+  font-size: var(--font-ui-smaller);
+}

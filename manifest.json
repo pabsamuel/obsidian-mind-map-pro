@@ -1,0 +1,10 @@
+{
+	"id": "mind-map-pro",
+	"name": "Mind Map Pro",
+	"version": "1.0.1",
+	"minAppVersion": "1.7.2",
+	"description": "Turn the active note's headings and lists into a live, interactive mind map. Optional Pro license adds editing, drag and drop, SVG export, radial layout and mind map code blocks.",
+	"author": "Atesen Software",
+	"authorUrl": "https://atesensoftware.com/obsidian-mind-map/",
+	"isDesktopOnly": false
+}
